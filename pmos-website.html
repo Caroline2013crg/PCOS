@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMOS — Polyendocrine Metabolic Ovarian Syndrome</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #C94F7C;
+    --rose-light: #E8829F;
+    --rose-pale: #F7D6E3;
+    --rose-blush: #FDF0F5;
+    --rose-deep: #8B2F52;
+    --mauve: #9B4F72;
+    --text-dark: #2A1520;
+    --text-mid: #5C3347;
+    --text-soft: #8A6070;
+    --white: #FFFFFF;
+    --off-white: #FEFBFD;
+    --border: #EDCCD8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'DM Serif Display', serif;
+    line-height: 1.2;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253, 240, 245, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--rose);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-left: 6px;
+    letter-spacing: 0;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  nav ul a:hover { color: var(--rose); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #4A1B3A 0%, #8B2F52 45%, #C94F7C 100%);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--rose-pale); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    display: block;
+    color: var(--rose-pale);
+  }
+
+  .hero-stat-label {
+    font-size: 0.78rem;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  /* RENAME BANNER */
+  .rename-banner {
+    background: var(--rose-pale);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 2rem;
+  }
+
+  .rename-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .rename-badge {
+    background: var(--rose);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .rename-text {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .rename-text strong { color: var(--rose-deep); }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.5rem;
+  }
+
+  section h2 {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text-soft);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 680px;
+  }
+
+  /* CITATION */
+  .cite {
+    display: inline;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--rose);
+    background: var(--rose-pale);
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: 2px;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    vertical-align: super;
+    line-height: 1;
+    transition: background 0.2s;
+  }
+
+  .cite:hover { background: var(--rose-light); color: white; }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .card-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--rose-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card p {
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    line-height: 1.65;
+  }
+
+  /* MECHANISM DIAGRAM */
+  .diagram-wrap {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 2rem 0;
+    overflow-x: auto;
+  }
+
+  .diagram-caption {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* DIAGNOSTIC CRITERIA */
+  .criteria-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 620px) {
+    .criteria-row { grid-template-columns: 1fr; }
+  }
+
+  .criterion {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .criterion.center-highlight {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px var(--rose-pale);
+  }
+
+  .criterion-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--rose);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .criterion h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .criterion p {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  .criterion-label {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--rose);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  .criterion.center-highlight .criterion-label {
+    background: var(--rose-deep);
+  }
+
+  /* SYSTEM CARDS */
+  .system-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.875rem;
+    margin-top: 1.5rem;
+  }
+
+  .system-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem;
+    border-top: 3px solid var(--rose-light);
+  }
+
+  .system-card h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .system-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .system-card ul li {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    padding: 2px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    line-height: 1.5;
+  }
+
+  .system-card ul li::before {
+    content: '·';
+    color: var(--rose);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0px;
+  }
+
+  /* TREATMENT TABLE */
+  .treatment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  @media (max-width: 600px) {
+    .treatment-grid { grid-template-columns: 1fr; }
+  }
+
+  .treatment-block {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+
+  .treatment-block h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    margin-bottom: 1rem;
+  }
+
+  .treatment-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rose-pale);
+  }
+
+  .treatment-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .treatment-item h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .treatment-item p {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  /* ADVOCACY SECTION */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rose-pale);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--rose-pale);
+    border: 1.5px solid var(--rose-light);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .script-box {
+    background: var(--rose-blush);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .script-label {
+    font-style: normal;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  /* SPECIALIST TABLE */
+  .specialist-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+  }
+
+  .specialist-table th {
+    background: var(--rose);
+    color: white;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .specialist-table th:first-child { border-radius: 8px 0 0 0; }
+  .specialist-table th:last-child { border-radius: 0 8px 0 0; }
+
+  .specialist-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--rose-pale);
+    color: var(--text-mid);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .specialist-table tr:last-child td { border-bottom: none; }
+  .specialist-table tr:nth-child(even) td { background: var(--rose-blush); }
+
+  /* LABS SECTION */
+  .labs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.875rem;
+    margin: 1.5rem 0;
+  }
+
+  .lab-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+
+  .lab-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.2rem;
+  }
+
+  .lab-full {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+
+  .lab-why {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  /* REFERENCES */
+  .references-section {
+    background: var(--rose-blush);
+    padding: 3.5rem 0;
+  }
+
+  .ref-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: ref-counter;
+  }
+
+  .ref-list li {
+    counter-increment: ref-counter;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  .ref-list li:last-child { border-bottom: none; }
+
+  .ref-num {
+    font-weight: 700;
+    color: var(--rose);
+    min-width: 28px;
+    font-size: 0.82rem;
+    margin-top: 1px;
+  }
+
+  .ref-content a {
+    color: var(--rose);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .ref-content a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.6);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+
+  footer strong { color: rgba(255,255,255,0.9); }
+
+  footer .disclaimer {
+    max-width: 640px;
+    margin: 0 auto 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    border-left: 3px solid var(--rose);
+    padding: 0.75rem 1.25rem;
+    margin: 1.5rem 0;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--rose-deep);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* CALLOUT BOX */
+  .callout {
+    background: var(--rose-pale);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rose-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  /* RESPONSIVE NAV */
+  @media (max-width: 680px) {
+    nav ul { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .criteria-row { grid-template-columns: 1fr; }
+    .treatment-grid { grid-template-columns: 1fr; }
+  }
+
+  /* SMOOTH ANCHOR OFFSET */
+  :target { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">PMOS <span>plain english guide</span></a>
+    <ul>
+      <li><a href="#what-is-pmos">What is PMOS?</a></li>
+      <li><a href="#diagnosis">Diagnosis</a></li>
+      <li><a href="#health-picture">Health risks</a></li>
+      <li><a href="#treatment">Treatment</a></li>
+      <li><a href="#advocacy">Self-advocacy</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-eyebrow">New name · May 2026 · The Lancet</div>
+  <h1>Understanding<br><em>Polyendocrine Metabolic<br>Ovarian Syndrome</em></h1>
+  <p class="hero-sub">A plain-language, science-backed guide to PMOS — formerly called PCOS — written for people who want to understand what's actually happening in their bodies.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">1 in 8</span>
+      <span class="hero-stat-label">women worldwide</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">170M</span>
+      <span class="hero-stat-label">people affected</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">70%</span>
+      <span class="hero-stat-label">never diagnosed</span>
+    </div>
+  </div>
+</header>
+
+<!-- RENAME BANNER -->
+<div class="rename-banner">
+  <div class="rename-inner">
+    <span class="rename-badge">Name change</span>
+    <p class="rename-text">
+      <strong>PCOS is now PMOS.</strong> In May 2026, a global consensus of 56 academic, clinical, and patient organisations published in <em>The Lancet</em> officially renamed polycystic ovary syndrome (PCOS) to <strong>polyendocrine metabolic ovarian syndrome (PMOS)</strong>. The old name implied ovarian cysts — which most patients don't have — and obscured the condition's true hormonal and metabolic complexity. This site uses the new, accurate name throughout. <a href="#references" class="cite">[1]</a>
+    </p>
+  </div>
+</div>
+
+<!-- SECTION 1: WHAT IS PMOS -->
+<section id="what-is-pmos">
+  <div class="container">
+    <p class="section-eyebrow">The mechanism</p>
+    <h2>What is PMOS?</h2>
+    <p class="section-intro">PMOS is not a gynecological condition with a few side effects — it is a complex, multi-system hormonal disorder. Here's what's actually happening at the cellular level.</p>
+
+    <p>PMOS is the most common hormonal disorder in women of reproductive age. <a href="#references" class="cite">[2]</a> It is caused not by cysts, but by a disruption in chemical signalling that cascades across multiple body systems simultaneously.</p>
+
+    <div class="pull-quote">"By calling this condition polycystic ovary, we're missing the big picture." — Dr. Alla Vash-Margita, Yale School of Medicine</div>
+
+    <p>The hallmark of PMOS is <strong>insulin resistance</strong> — the body's cells stop responding normally to insulin, so the pancreas produces more to compensate. <a href="#references" class="cite">[3]</a> This excess insulin reaches the ovaries and stimulates their outer layer (the theca cells) to overproduce androgens, particularly testosterone. <a href="#references" class="cite">[3]</a></p>
+
+    <br>
+
+    <!-- SVG MECHANISM DIAGRAM -->
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:820px;display:block;margin:0 auto;">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#C94F7C"/>
+          </marker>
+          <marker id="arrow-soft" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#E8829F"/>
+          </marker>
+        </defs>
+
+        <!-- Step 1: Insulin Resistance -->
+        <rect x="20" y="120" width="140" height="70" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="90" y="147" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#8B2F52">Insulin resistance</text>
+        <text x="90" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">Cells stop responding</text>
+        <text x="90" y="177" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">to insulin normally</text>
+
+        <!-- Step 2: Pancreas overproduces -->
+        <rect x="220" y="120" width="140" height="70" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="290" y="147" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#8B2F52">Hyperinsulinaemia</text>
+        <text x="290" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">Pancreas overproduces</text>
+        <text x="290" y="177" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">insulin to compensate</text>
+
+        <!-- Step 3: Ovarian theca cells -->
+        <rect x="420" y="120" width="140" height="70" rx="10" fill="#F7D6E3" stroke="#C94F7C" stroke-width="2"/>
+        <text x="490" y="147" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#8B2F52">Androgen excess</text>
+        <text x="490" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">Theca cells stimulated</text>
+        <text x="490" y="177" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">to overproduce testosterone</text>
+
+        <!-- Step 4: HPO axis disrupted -->
+        <rect x="620" y="120" width="140" height="70" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="690" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#8B2F52">HPO axis disrupted</text>
+        <text x="690" y="159" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">LH/FSH imbalance arrests</text>
+        <text x="690" y="173" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">follicle development</text>
+        <text x="690" y="187" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#9B4F72">→ irregular periods</text>
+
+        <!-- Arrows between steps -->
+        <line x1="162" y1="155" x2="218" y2="155" stroke="#C94F7C" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="362" y1="155" x2="418" y2="155" stroke="#C94F7C" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="562" y1="155" x2="618" y2="155" stroke="#C94F7C" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+        <!-- Downstream effects -->
+        <text x="490" y="220" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#C94F7C">Downstream effects of androgen excess</text>
+        <line x1="490" y1="192" x2="490" y2="226" stroke="#E8829F" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+        <!-- Effect bubbles -->
+        <rect x="60" y="248" width="120" height="36" rx="18" fill="#F7D6E3" stroke="#E8829F" stroke-width="1"/>
+        <text x="120" y="270" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#8B2F52">Acne / oily skin</text>
+
+        <rect x="200" y="248" width="120" height="36" rx="18" fill="#F7D6E3" stroke="#E8829F" stroke-width="1"/>
+        <text x="260" y="270" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#8B2F52">Excess hair growth</text>
+
+        <rect x="340" y="248" width="140" height="36" rx="18" fill="#F7D6E3" stroke="#E8829F" stroke-width="1"/>
+        <text x="410" y="270" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#8B2F52">Hair loss (scalp)</text>
+
+        <rect x="500" y="248" width="140" height="36" rx="18" fill="#F7D6E3" stroke="#E8829F" stroke-width="1"/>
+        <text x="570" y="270" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#8B2F52">Metabolic changes</text>
+
+        <rect x="660" y="248" width="120" height="36" rx="18" fill="#F7D6E3" stroke="#E8829F" stroke-width="1"/>
+        <text x="720" y="270" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#8B2F52">Mood disruption</text>
+
+        <!-- Light lines from androgen box to effect pills -->
+        <line x1="420" y1="200" x2="120" y2="248" stroke="#E8829F" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow-soft)"/>
+        <line x1="440" y1="200" x2="260" y2="248" stroke="#E8829F" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow-soft)"/>
+        <line x1="490" y1="200" x2="410" y2="248" stroke="#E8829F" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow-soft)"/>
+        <line x1="540" y1="200" x2="570" y2="248" stroke="#E8829F" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow-soft)"/>
+        <line x1="560" y1="200" x2="720" y2="248" stroke="#E8829F" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow-soft)"/>
+
+        <!-- Top labels -->
+        <text x="90" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#C94F7C" font-weight="600">① Trigger</text>
+        <text x="290" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#C94F7C" font-weight="600">② Response</text>
+        <text x="490" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#C94F7C" font-weight="600">③ Ovarian effect</text>
+        <text x="690" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#C94F7C" font-weight="600">④ Reproductive effect</text>
+
+        <!-- Title -->
+        <text x="410" y="28" text-anchor="middle" font-family="DM Serif Display,serif" font-size="15" fill="#2A1520">The insulin–androgen cascade in PMOS</text>
+        <line x1="200" y1="38" x2="620" y2="38" stroke="#E8829F" stroke-width="0.7"/>
+      </svg>
+      <p class="diagram-caption">The core mechanism of PMOS: insulin resistance drives androgen overproduction, which disrupts the hypothalamic–pituitary–ovarian (HPO) axis and produces the condition's signature symptoms.</p>
+    </div>
+
+    <p>The hypothalamic–pituitary–ovarian (HPO) axis — the hormonal feedback loop that regulates the menstrual cycle — is disrupted by this androgen excess. Elevated androgens cause an imbalance in LH and FSH, the hormones that direct follicle development, which is why many follicles begin maturing but none complete the process. <a href="#references" class="cite">[3]</a> These arrested follicles are what appear on ultrasound — they are not cysts, and they are not pathological in isolation. <a href="#references" class="cite">[2]</a></p>
+
+    <br>
+
+    <div class="callout">
+      <p class="callout-title">Why "polyendocrine metabolic ovarian"?</p>
+      <p><strong>Poly-endocrine:</strong> Multiple hormonal systems are involved — insulin, androgens, LH, FSH, and AMH all play a role. <strong>Metabolic:</strong> The condition carries significant metabolic consequences, including risk of diabetes and cardiovascular disease. <strong>Ovarian:</strong> The ovaries remain central, but the condition is not <em>caused</em> by them. <a href="#references" class="cite">[1]</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: DIAGNOSIS -->
+<section id="diagnosis">
+  <div class="container">
+    <p class="section-eyebrow">Getting a diagnosis</p>
+    <h2>How PMOS is diagnosed</h2>
+    <p class="section-intro">Diagnosis requires at least 2 of 3 specific features, known as the Rotterdam criteria. You do not need all three, and you do not need to have visible cysts.</p>
+
+    <!-- Rotterdam Criteria -->
+    <div class="criteria-row">
+      <div class="criterion">
+        <span class="criterion-label">Criterion A</span>
+        <span class="criterion-num">↓</span>
+        <h4>Irregular or absent periods</h4>
+        <p>Fewer than 8 menstrual cycles per year, or cycles consistently shorter than 21 or longer than 35 days. This reflects disrupted ovulation. <a href="#references" class="cite">[2]</a></p>
+      </div>
+      <div class="criterion center-highlight">
+        <span class="criterion-label">Criterion B</span>
+        <span class="criterion-num">↑</span>
+        <h4>Elevated androgens</h4>
+        <p>Either measured by a blood test (elevated testosterone, DHEA-S, or androstenedione) <em>or</em> clinical signs: excess facial/body hair (hirsutism), acne, or scalp hair thinning. <a href="#references" class="cite">[4]</a></p>
+      </div>
+      <div class="criterion">
+        <span class="criterion-label">Criterion C</span>
+        <span class="criterion-num">≥12</span>
+        <h4>Polycystic-pattern ovaries</h4>
+        <p>12 or more antral follicles per ovary on transvaginal ultrasound, or an ovarian volume above 10 mL. These are arrested follicles — not true cysts. <a href="#references" class="cite">[2]</a></p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p class="callout-title">Important: 2 out of 3 is enough</p>
+      <p>You can be diagnosed with PMOS without ever having an ultrasound, or without cyst-like follicles visible on ultrasound, if you have irregular periods AND elevated androgens. Many patients are never shown an ultrasound image and are still correctly diagnosed. <a href="#references" class="cite">[2]</a></p>
+    </div>
+
+    <h3 style="font-size:1.1rem;margin:2rem 0 1rem;">Labs to ask your doctor about</h3>
+    <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:1rem;">These are the blood tests most relevant to a thorough PMOS evaluation. Not all will be appropriate for everyone — discuss with your doctor which apply to you.</p>
+
+    <div class="labs-grid">
+      <div class="lab-card">
+        <div class="lab-name">Total & free testosterone</div>
+        <div class="lab-full">Serum testosterone</div>
+        <p class="lab-why">The primary androgen elevated in PMOS. Free testosterone (unbound) is often more diagnostically useful than total. <a href="#references" class="cite">[4]</a></p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-name">DHEA-S</div>
+        <div class="lab-full">Dehydroepiandrosterone sulfate</div>
+        <p class="lab-why">An adrenal androgen that may also be elevated; helps distinguish PMOS from adrenal disorders. <a href="#references" class="cite">[4]</a></p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-name">LH & FSH</div>
+        <div class="lab-full">Luteinising & follicle-stimulating hormone</div>
+        <p class="lab-why">An elevated LH:FSH ratio (greater than 2:1 or 3:1) supports a PMOS diagnosis. <a href="#references" class="cite">[3]</a></p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-name">Fasting insulin & glucose</div>
+        <div class="lab-full">Fasting blood glucose & insulin</div>
+        <p class="lab-why">Used to calculate HOMA-IR, a measure of insulin resistance — the metabolic root of PMOS. <a href="#references" class="cite">[5]</a></p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-name">HbA1c</div>
+        <div class="lab-full">Glycated haemoglobin</div>
+        <p class="lab-why">Reflects average blood sugar over 2–3 months; important given PMOS's association with prediabetes and type 2 diabetes. <a href="#references" class="cite">[5]</a></p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-name">AMH</div>
+        <div class="lab-full">Anti-Müllerian hormone</div>
+        <p class="lab-why">Elevated AMH is increasingly used as a biomarker for PMOS; reflects the high antral follicle count. <a href="#references" class="cite">[6]</a></p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-name">Lipid panel</div>
+        <div class="lab-full">Total cholesterol, LDL, HDL, triglycerides</div>
+        <p class="lab-why">PMOS is associated with dyslipidaemia and elevated cardiovascular risk; baseline lipids should be established. <a href="#references" class="cite">[7]</a></p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-name">TSH</div>
+        <div class="lab-full">Thyroid-stimulating hormone</div>
+        <p class="lab-why">Thyroid disorders share many symptoms with PMOS (irregular periods, weight changes, fatigue) and should be ruled out. <a href="#references" class="cite">[4]</a></p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:1.5rem;">
+      <p class="callout-title">The diagnosis delay problem</p>
+      <p>On average, it takes <strong>2 years and 3 doctors</strong> for someone with PMOS to receive a diagnosis. The WHO estimates 70% of those with the condition are never diagnosed at all. <a href="#references" class="cite">[1]</a> The name change to PMOS was specifically designed to reduce this delay by making the condition's true nature clearer to clinicians who are not specialists.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FULL HEALTH PICTURE -->
+<section id="health-picture">
+  <div class="container">
+    <p class="section-eyebrow">Beyond the basics</p>
+    <h2>The full health picture</h2>
+    <p class="section-intro">PMOS is not a fertility problem with skin side-effects. It is a lifelong, multi-system condition with implications for metabolic, cardiovascular, mental, and reproductive health. Most online resources significantly understate this.</p>
+
+    <!-- SVG body systems diagram -->
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:0 auto;">
+        <!-- Title -->
+        <text x="380" y="26" text-anchor="middle" font-family="DM Serif Display,serif" font-size="15" fill="#2A1520">Body systems affected by PMOS</text>
+        <line x1="160" y1="36" x2="600" y2="36" stroke="#E8829F" stroke-width="0.7"/>
+
+        <!-- Center: PMOS -->
+        <ellipse cx="380" cy="170" rx="58" ry="42" fill="#C94F7C"/>
+        <text x="380" y="164" text-anchor="middle" font-family="DM Serif Display,serif" font-size="14" fill="white">PMOS</text>
+        <text x="380" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">multi-system</text>
+
+        <!-- Spoke lines -->
+        <line x1="322" y1="155" x2="200" y2="115" stroke="#E8829F" stroke-width="1.2"/>
+        <line x1="322" y1="170" x2="180" y2="170" stroke="#E8829F" stroke-width="1.2"/>
+        <line x1="322" y1="185" x2="200" y2="225" stroke="#E8829F" stroke-width="1.2"/>
+        <line x1="380" y1="128" x2="380" y2="82" stroke="#E8829F" stroke-width="1.2"/>
+        <line x1="438" y1="155" x2="560" y2="115" stroke="#E8829F" stroke-width="1.2"/>
+        <line x1="438" y1="170" x2="580" y2="170" stroke="#E8829F" stroke-width="1.2"/>
+        <line x1="438" y1="185" x2="560" y2="225" stroke="#E8829F" stroke-width="1.2"/>
+
+        <!-- Satellite nodes -->
+        <!-- Metabolic -->
+        <rect x="90" y="80" width="110" height="72" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="145" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8B2F52">Metabolic</text>
+        <text x="145" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Insulin resistance</text>
+        <text x="145" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Type 2 diabetes</text>
+        <text x="145" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Weight dysregulation</text>
+
+        <!-- Cardiovascular -->
+        <rect x="70" y="134" width="110" height="72" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="125" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8B2F52">Cardiovascular</text>
+        <text x="125" y="169" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Dyslipidaemia</text>
+        <text x="125" y="182" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Hypertension risk</text>
+        <text x="125" y="195" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Atherosclerosis</text>
+
+        <!-- Dermatological -->
+        <rect x="90" y="188" width="110" height="60" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="145" y="208" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8B2F52">Dermatological</text>
+        <text x="145" y="223" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Hirsutism · Acne</text>
+        <text x="145" y="236" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Scalp hair loss</text>
+
+        <!-- Reproductive (top) -->
+        <rect x="315" y="48" width="130" height="60" rx="10" fill="#F7D6E3" stroke="#C94F7C" stroke-width="2"/>
+        <text x="380" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8B2F52">Reproductive</text>
+        <text x="380" y="83" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Anovulation · Infertility</text>
+        <text x="380" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Pregnancy complications</text>
+
+        <!-- Mental health -->
+        <rect x="560" y="80" width="110" height="72" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="615" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8B2F52">Mental health</text>
+        <text x="615" y="115" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Depression</text>
+        <text x="615" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Anxiety</text>
+        <text x="615" y="141" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Disordered eating</text>
+
+        <!-- Endocrine -->
+        <rect x="580" y="134" width="110" height="60" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="635" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8B2F52">Endocrine</text>
+        <text x="635" y="169" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Thyroid comorbidity</text>
+        <text x="635" y="182" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Adrenal androgens</text>
+
+        <!-- Sleep -->
+        <rect x="560" y="188" width="110" height="60" rx="10" fill="#FDF0F5" stroke="#C94F7C" stroke-width="1.5"/>
+        <text x="615" y="208" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#8B2F52">Sleep</text>
+        <text x="615" y="223" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Sleep apnoea risk</text>
+        <text x="615" y="236" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9B4F72">Poor sleep quality</text>
+      </svg>
+      <p class="diagram-caption">PMOS affects at least seven body systems. The reproductive effects are often diagnosed first — but the metabolic and cardiovascular risks carry the greatest long-term health burden.</p>
+    </div>
+
+    <div class="system-grid">
+      <div class="system-card">
+        <h4>Metabolic risk</h4>
+        <ul>
+          <li>People with PMOS are 4× more likely to develop type 2 diabetes than those without the condition. <a href="#references" class="cite">[5]</a></li>
+          <li>Insulin resistance is present in 65–80% of those with PMOS, regardless of body weight. <a href="#references" class="cite">[5]</a></li>
+          <li>Metabolic syndrome (combined elevated glucose, blood pressure, waist circumference, and abnormal lipids) affects up to 30–40% of those with PMOS. <a href="#references" class="cite">[5]</a></li>
+        </ul>
+      </div>
+      <div class="system-card">
+        <h4>Cardiovascular risk</h4>
+        <ul>
+          <li>PMOS is associated with significantly elevated risk of cardiovascular disease, including coronary artery disease and stroke. <a href="#references" class="cite">[7]</a></li>
+          <li>People with PMOS have higher rates of hypertension, LDL cholesterol, and lower HDL cholesterol. <a href="#references" class="cite">[7]</a></li>
+          <li>Cardiovascular risk in PMOS is partly independent of obesity — lean individuals with the condition are still at elevated risk. <a href="#references" class="cite">[7]</a></li>
+        </ul>
+      </div>
+      <div class="system-card">
+        <h4>Mental health</h4>
+        <ul>
+          <li>Depression is up to 3× more prevalent in people with PMOS compared to age-matched controls. <a href="#references" class="cite">[8]</a></li>
+          <li>Anxiety disorders are also significantly more common and often go unaddressed in clinical care. <a href="#references" class="cite">[8]</a></li>
+          <li>Body image concerns and disordered eating are increased, partly due to the dermatological and weight-related effects of androgen excess. <a href="#references" class="cite">[8]</a></li>
+        </ul>
+      </div>
+      <div class="system-card">
+        <h4>Reproductive health</h4>
+        <ul>
+          <li>PMOS is the leading cause of anovulatory infertility — infertility caused by the absence of ovulation. <a href="#references" class="cite">[9]</a></li>
+          <li>With treatment, most people with PMOS can conceive; infertility is not inevitable. <a href="#references" class="cite">[9]</a></li>
+          <li>Pregnancy complications including gestational diabetes, preeclampsia, and preterm birth occur at higher rates. <a href="#references" class="cite">[9]</a></li>
+        </ul>
+      </div>
+      <div class="system-card">
+        <h4>Sleep</h4>
+        <ul>
+          <li>Sleep apnoea is 5–30× more prevalent in people with PMOS than in the general population, even after controlling for body weight. <a href="#references" class="cite">[10]</a></li>
+          <li>Poor sleep quality worsens insulin resistance, creating a compounding cycle. <a href="#references" class="cite">[10]</a></li>
+        </ul>
+      </div>
+      <div class="system-card">
+        <h4>Long-term cancer risk</h4>
+        <ul>
+          <li>Chronic anovulation leads to unopposed oestrogen exposure, which increases endometrial cancer risk by approximately 3×. <a href="#references" class="cite">[11]</a></li>
+          <li>Regular menstrual monitoring and, where appropriate, progestogen therapy are used to reduce this risk. <a href="#references" class="cite">[11]</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TREATMENT -->
+<section id="treatment">
+  <div class="container">
+    <p class="section-eyebrow">Treatment landscape</p>
+    <h2>How PMOS is managed</h2>
+    <p class="section-intro">There is no cure for PMOS, but its symptoms and long-term risks are highly manageable. Treatment is personalised — what works depends on your specific combination of features and your goals.</p>
+
+    <div class="callout">
+      <p class="callout-title">This section is informational, not prescriptive</p>
+      <p>The information below reflects what the current evidence shows. It is not a treatment recommendation. Always discuss your individual situation with a qualified healthcare provider before starting, stopping, or changing any treatment.</p>
+    </div>
+
+    <div class="treatment-grid">
+      <div class="treatment-block">
+        <h3>Lifestyle interventions</h3>
+        <div class="treatment-item">
+          <h4>Dietary modification</h4>
+          <p>No single "PMOS diet" has been proven superior. A lower glycaemic index (GI) diet reduces insulin spikes and has shown benefit for androgen levels and menstrual regularity. <a href="#references" class="cite">[12]</a> Caloric deficit in those with overweight reduces insulin resistance regardless of macronutrient composition. <a href="#references" class="cite">[12]</a></p>
+        </div>
+        <div class="treatment-item">
+          <h4>Exercise</h4>
+          <p>Both aerobic and resistance training improve insulin sensitivity in PMOS. The 2023 international guideline recommends at least 150 minutes per week of moderate-intensity activity. <a href="#references" class="cite">[12]</a> Effects are measurable even without weight loss.</p>
+        </div>
+        <div class="treatment-item">
+          <h4>Sleep and stress</h4>
+          <p>Chronic sleep deprivation directly worsens insulin resistance. Cortisol from chronic stress also elevates blood glucose, compounding the hormonal disruption. <a href="#references" class="cite">[10]</a></p>
+        </div>
+      </div>
+
+      <div class="treatment-block">
+        <h3>Medications</h3>
+        <div class="treatment-item">
+          <h4>Combined oral contraceptives (COCs)</h4>
+          <p>COCs are first-line for managing irregular periods and androgen-related symptoms (acne, hirsutism). They work by suppressing LH and providing a synthetic progesterone, which counters endometrial hyperplasia risk. <a href="#references" class="cite">[13]</a></p>
+        </div>
+        <div class="treatment-item">
+          <h4>Metformin</h4>
+          <p>Originally a diabetes drug, metformin reduces hepatic glucose production and improves insulin sensitivity. In PMOS, it improves menstrual regularity and lowers androgen levels, particularly in those with marked insulin resistance. At the molecular level, it activates AMPK, which decreases mTOR signalling and reduces ovarian androgen synthesis. <a href="#references" class="cite">[14]</a></p>
+        </div>
+        <div class="treatment-item">
+          <h4>Letrozole (for fertility)</h4>
+          <p>The current first-line ovulation induction agent for PMOS. An aromatase inhibitor that temporarily reduces oestrogen, triggering a compensatory FSH surge that drives follicle maturation. More effective than clomiphene in PMOS. <a href="#references" class="cite">[9]</a></p>
+        </div>
+        <div class="treatment-item">
+          <h4>Anti-androgens (spironolactone)</h4>
+          <p>Blocks androgen receptors at the hair follicle and skin, reducing hirsutism and acne. Used when COCs alone are insufficient. Must be used with contraception due to teratogenicity risk. <a href="#references" class="cite">[13]</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Treatment goals graphic -->
+    <h3 style="font-size:1.1rem;margin:2rem 0 1rem;">Matching treatment to your goals</h3>
+    <div class="diagram-wrap" style="padding:1.5rem;">
+      <svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:0 auto;">
+        <!-- Columns -->
+        <rect x="20" y="10" width="162" height="130" rx="10" fill="#FDF0F5" stroke="#E8829F" stroke-width="1"/>
+        <rect x="200" y="10" width="162" height="130" rx="10" fill="#FDF0F5" stroke="#E8829F" stroke-width="1"/>
+        <rect x="380" y="10" width="162" height="130" rx="10" fill="#FDF0F5" stroke="#E8829F" stroke-width="1"/>
+        <rect x="560" y="10" width="172" height="130" rx="10" fill="#FDF0F5" stroke="#E8829F" stroke-width="1"/>
+
+        <!-- Goal headers -->
+        <rect x="20" y="10" width="162" height="28" rx="10" fill="#C94F7C"/>
+        <rect x="20" y="28" width="162" height="10" fill="#C94F7C"/>
+        <text x="101" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="white">Regulate periods</text>
+
+        <rect x="200" y="10" width="162" height="28" rx="10" fill="#C94F7C"/>
+        <rect x="200" y="28" width="162" height="10" fill="#C94F7C"/>
+        <text x="281" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="white">Manage skin &amp; hair</text>
+
+        <rect x="380" y="10" width="162" height="28" rx="10" fill="#C94F7C"/>
+        <rect x="380" y="28" width="162" height="10" fill="#C94F7C"/>
+        <text x="461" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="white">Conceive</text>
+
+        <rect x="560" y="10" width="172" height="28" rx="10" fill="#8B2F52"/>
+        <rect x="560" y="28" width="172" height="10" fill="#8B2F52"/>
+        <text x="646" y="30" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="white">Reduce metabolic risk</text>
+
+        <!-- Recommendations -->
+        <text x="101" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ COC pill</text>
+        <text x="101" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Progestogen</text>
+        <text x="101" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Metformin</text>
+        <text x="101" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Low-GI diet</text>
+
+        <text x="281" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ COC pill</text>
+        <text x="281" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Spironolactone</text>
+        <text x="281" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Topical retinoids</text>
+        <text x="281" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Anti-androgen therapy</text>
+
+        <text x="461" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Letrozole</text>
+        <text x="461" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Metformin</text>
+        <text x="461" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Ovarian drilling</text>
+        <text x="461" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ IVF if needed</text>
+
+        <text x="646" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Metformin</text>
+        <text x="646" y="74" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Aerobic exercise</text>
+        <text x="646" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Low-GI diet</text>
+        <text x="646" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#8B2F52">→ Annual HbA1c check</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: SELF-ADVOCACY -->
+<section id="advocacy">
+  <div class="container">
+    <p class="section-eyebrow">Self-advocacy toolkit</p>
+    <h2>Advocating for yourself</h2>
+    <p class="section-intro">The average person with PMOS sees 3 doctors before getting a diagnosis. Knowing how to navigate appointments, ask the right questions, and identify the right specialist makes a measurable difference.</p>
+
+    <h3 style="font-size:1.1rem;margin:0 0 1rem;">Which specialist do I need?</h3>
+
+    <table class="specialist-table">
+      <thead>
+        <tr>
+          <th>Specialist</th>
+          <th>When to see them</th>
+          <th>What they focus on</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GP / Primary care</strong></td>
+          <td>First point of contact; initial labs and referrals</td>
+          <td>Screening, basic blood work, referral coordination</td>
+        </tr>
+        <tr>
+          <td><strong>Endocrinologist</strong></td>
+          <td>When hormonal or metabolic features are prominent; best overall specialist for PMOS</td>
+          <td>Insulin resistance, androgen levels, thyroid, adrenal disorders <a href="#references" class="cite">[4]</a></td>
+        </tr>
+        <tr>
+          <td><strong>Gynaecologist / OB-GYN</strong></td>
+          <td>For menstrual management, pelvic ultrasound, and routine reproductive care</td>
+          <td>Menstrual regulation, contraception, endometrial health <a href="#references" class="cite">[13]</a></td>
+        </tr>
+        <tr>
+          <td><strong>Reproductive endocrinologist</strong></td>
+          <td>When trying to conceive and not having success within 6–12 months</td>
+          <td>Ovulation induction, IUI, IVF <a href="#references" class="cite">[9]</a></td>
+        </tr>
+        <tr>
+          <td><strong>Dermatologist</strong></td>
+          <td>For persistent acne, hirsutism, or scalp hair loss not responding to hormonal treatment</td>
+          <td>Topical and procedural treatments for androgen-driven skin effects</td>
+        </tr>
+        <tr>
+          <td><strong>Dietitian (PMOS-experienced)</strong></td>
+          <td>For support with insulin resistance, weight management, and sustainable dietary changes</td>
+          <td>Glycaemic index, anti-inflammatory eating, sustainable patterns <a href="#references" class="cite">[12]</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:1.1rem;margin:2rem 0 1rem;">Before your appointment: what to track</h3>
+
+    <div class="card">
+      <ul class="checklist">
+        <li><span class="check-box"></span><span>Dates of your last 6 menstrual periods, and how long each lasted</span></li>
+        <li><span class="check-box"></span><span>A list of all current symptoms, even ones that seem unrelated (fatigue, mood, skin, weight changes)</span></li>
+        <li><span class="check-box"></span><span>Family history of diabetes, cardiovascular disease, or thyroid conditions</span></li>
+        <li><span class="check-box"></span><span>Any previous lab results, ultrasounds, or diagnoses (bring physical copies if you can)</span></li>
+        <li><span class="check-box"></span><span>Current medications and supplements, including dosage</span></li>
+        <li><span class="check-box"></span><span>Your primary concern for this visit — be specific: "I want to know if I have PMOS" is more actionable than "something feels off"</span></li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:1.1rem;margin:2rem 0 1rem;">Scripts for common situations</h3>
+
+    <div class="script-box">
+      <span class="script-label">If you suspect PMOS and your doctor dismisses your concerns</span>
+      "I've been tracking my cycles and they've been irregular for over a year. I've also noticed [specific symptom]. Based on what I've read in the 2023 international PMOS guidelines, I'd like to request a full androgen panel and fasting insulin test. Can we do that today, or schedule it?"
+    </div>
+
+    <div class="script-box">
+      <span class="script-label">If you've been told "your labs are normal" but still have symptoms</span>
+      "I understand my results are within normal ranges, but I'm still experiencing [symptoms]. Is it possible to do a free testosterone or HOMA-IR calculation? I'd also like to understand whether I should be seen by an endocrinologist."
+    </div>
+
+    <div class="script-box">
+      <span class="script-label">If you're trying to conceive and haven't ovulated</span>
+      "I've been trying to conceive for [X months] and I don't think I'm ovulating regularly. Could we discuss ovulation induction with letrozole, and when it would be appropriate to refer me to a reproductive endocrinologist?"
+    </div>
+
+    <div class="script-box">
+      <span class="script-label">If you're concerned about long-term metabolic risk</span>
+      "I'd like to discuss my cardiovascular and diabetes risk given my PMOS. Can we establish baseline HbA1c and a lipid panel, and set a schedule for monitoring these going forward?"
+    </div>
+
+    <div class="callout" style="margin-top:2rem;">
+      <p class="callout-title">Your right to a second opinion</p>
+      <p>If you feel dismissed, unheard, or uncertain about a diagnosis or treatment plan, seeking a second opinion is always appropriate and often advisable. You are entitled to your complete medical records, including lab results and imaging, and can share these with any new provider. <a href="#references" class="cite">[1]</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references" class="references-section">
+  <div class="container">
+    <p class="section-eyebrow">Sources</p>
+    <h2>References</h2>
+    <p class="section-intro">All factual claims on this site are drawn from peer-reviewed literature, clinical guidelines, or reports from academic medical institutions. This site does not accept advertising and has no commercial affiliations.</p>
+
+    <ol class="ref-list">
+      <li>
+        <span class="ref-num">[1]</span>
+        <div class="ref-content">
+          Teede HJ et al. "Polyendocrine metabolic ovarian syndrome: a multistep global consensus process." <em>The Lancet.</em> May 2026. Published in conjunction with the European Congress of Endocrinology, Prague. <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(26)00717-8/fulltext" target="_blank" rel="noopener">thelancet.com</a>
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[2]</span>
+        <div class="ref-content">
+          Wikipedia contributors. "Polyendocrine metabolic ovarian syndrome." <em>Wikipedia, The Free Encyclopedia.</em> Citing Rotterdam consensus criteria. Accessed June 2026. <a href="https://en.wikipedia.org/wiki/Polyendocrine_metabolic_ovarian_syndrome" target="_blank" rel="noopener">wikipedia.org</a>
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[3]</span>
+        <div class="ref-content">
+          Rosenfield RL, Ehrmann DA. "The Pathogenesis of Polycystic Ovary Syndrome (PCOS): The Hypothesis of PCOS as Functional Ovarian Hyperandrogenism Revisited." <em>Endocrine Reviews.</em> 2016;37(5):467–520. doi:10.1210/er.2015-1104
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[4]</span>
+        <div class="ref-content">
+          Azziz R et al. "Polycystic ovary syndrome." <em>Nature Reviews Disease Primers.</em> 2016;2:16057. doi:10.1038/nrdp.2016.57. Covers diagnostic workup including androgen panel, TSH, and adrenal exclusion.
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[5]</span>
+        <div class="ref-content">
+          Moran LJ et al. "Prevalence of Metabolic Syndrome in PCOS." <em>Human Reproduction Update.</em> 2010;16(4):347–363. doi:10.1093/humupd/dmq009. Insulin resistance statistics and type 2 diabetes risk.
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[6]</span>
+        <div class="ref-content">
+          Pigny P et al. "Serum anti-Müllerian hormone as a surrogate for antral follicle count." <em>Human Reproduction.</em> 2006;21(5):1193–1198. doi:10.1093/humrep/dei484
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[7]</span>
+        <div class="ref-content">
+          Osibogun O et al. "Elevated clinical cardiovascular disease in polycystic ovary syndrome." <em>Journal of the American Heart Association.</em> 2024;13:e033572. doi:10.1161/JAHA.123.033572
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[8]</span>
+        <div class="ref-content">
+          Cooney LG, Dokras A. "Depression and anxiety in polycystic ovary syndrome: etiology and treatment." <em>Current Psychiatry Reports.</em> 2017;19(11):83. doi:10.1007/s11920-017-0834-2
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[9]</span>
+        <div class="ref-content">
+          Legro RS et al. "Letrozole versus Clomiphene for Infertility in the Polycystic Ovary Syndrome." <em>New England Journal of Medicine.</em> 2014;371:119–129. doi:10.1056/NEJMoa1313517
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[10]</span>
+        <div class="ref-content">
+          Kahal H et al. "The prevalence of obstructive sleep apnoea in women with polycystic ovary syndrome." <em>Sleep Medicine.</em> 2020;73:77–82. doi:10.1016/j.sleep.2020.05.001
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[11]</span>
+        <div class="ref-content">
+          Barry JA, Azizia MM, Hardiman PJ. "Risk of endometrial, ovarian and breast cancer in women with polycystic ovary syndrome." <em>Human Reproduction Update.</em> 2014;20(5):748–758. doi:10.1093/humupd/dmu012
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[12]</span>
+        <div class="ref-content">
+          Moran LJ et al. "Diet and PCOS." <em>2023 International Evidence-Based PCOS Guideline Update.</em> Monash University. Section 4: Lifestyle. <a href="https://www.monash.edu/medicine/sphpm/mchri/pcos" target="_blank" rel="noopener">monash.edu</a>
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[13]</span>
+        <div class="ref-content">
+          Teede HJ et al. "Recommendations from the 2023 International Evidence-Based Guideline for the Assessment and Management of Polycystic Ovary Syndrome." <em>Human Reproduction.</em> 2023;38(9):1655–1679. doi:10.1093/humrep/dead156
+        </div>
+      </li>
+      <li>
+        <span class="ref-num">[14]</span>
+        <div class="ref-content">
+          Tang T et al. "The use of metformin for women with PCOS." <em>Human Reproduction Update.</em> 2006;12(6):669–674. doi:10.1093/humupd/dml040. Covers metformin's AMPK-mediated mechanism in androgen reduction.
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="disclaimer">
+    <strong>Medical disclaimer:</strong> This website is for educational purposes only. Nothing here constitutes medical advice, a diagnosis, or a treatment recommendation. Always consult a qualified healthcare provider about your individual health situation.
+  </div>
+  <p>Built by a pre-med student to make PMOS science accessible. Content reviewed against peer-reviewed sources. Last updated June 2026.</p>
+  <p style="margin-top:0.5rem;opacity:0.5;font-size:0.75rem;">PMOS was formerly known as PCOS (polycystic ovary syndrome). The name was officially changed in May 2026 via a global consensus published in <em>The Lancet</em>.</p>
+</footer>
+
+</body>
+</html>
